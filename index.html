@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaviConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN / REGISTER ================= -->
+
+<div id="authScreen" class="auth-screen">
+
+    <div class="auth-left">
+        <div class="brand-large">
+            <div class="brand-icon">R</div>
+            <span>RaviConnect</span>
+        </div>
+
+        <h1>Connect with the world.</h1>
+
+        <p>
+            Share moments, discover creators, watch reels,
+            chat with friends and build your community.
+        </p>
+
+        <div class="auth-features">
+            <div>📸 Share your moments</div>
+            <div>🎬 Watch amazing reels</div>
+            <div>💬 Chat with friends</div>
+            <div>🌎 Discover people worldwide</div>
+        </div>
+    </div>
+
+    <div class="auth-card">
+
+        <div id="loginBox">
+
+            <div class="auth-logo-mobile">
+                <div class="brand-icon">R</div>
+                <strong>RaviConnect</strong>
+            </div>
+
+            <h2>Welcome back</h2>
+            <p class="auth-subtitle">Login to continue to RaviConnect</p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+
+                    <div class="password-box">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" id="toggleLoginPassword">👁</button>
+                    </div>
+                </div>
+
+                <button class="primary-btn" type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <button class="google-btn" type="button">
+                <span>G</span>
+                Continue with Google
+            </button>
+
+            <p class="switch-text">
+                New to RaviConnect?
+                <button id="showRegister" type="button">
+                    Create account
+                </button>
+            </p>
+
+        </div>
+
+
+        <div id="registerBox" class="hidden">
+
+            <div class="auth-logo-mobile">
+                <div class="brand-icon">R</div>
+                <strong>RaviConnect</strong>
+            </div>
+
+            <h2>Create account</h2>
+            <p class="auth-subtitle">
+                Join millions of people connecting online
+            </p>
+
+            <form id="registerForm">
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Your full name"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Create a password"
+                        required
+                    >
+                </div>
+
+                <button class="primary-btn" type="submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <button id="showLogin" type="button">
+                    Login
+                </button>
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ================= MAIN APP ================= -->
+
+<div id="app" class="hidden">
+
+    <!-- TOP HEADER -->
+
+    <header class="top-header">
+
+        <div class="header-inner">
+
+            <div class="app-logo" id="homeButton">
+                <div class="logo-circle">R</div>
+                <span>RaviConnect</span>
+            </div>
+
+            <div class="search-container">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search RaviConnect"
+                >
+
+                <button id="searchButton">
+                    Search
+                </button>
+
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                    class="icon-button mobile-search"
+                    id="mobileSearchButton"
+                >
+                    🔍
+                </button>
+
+                <button
+                    class="icon-button"
+                    id="homeHeaderButton"
+                >
+                    🏠
+                </button>
+
+                <button
+                    class="icon-button notification-button"
+                    id="notificationButton"
+                >
+                    🔔
+                    <span id="notificationCount" class="notification-count">
+                        0
+                    </span>
+                </button>
+
+                <button
+                    class="profile-mini"
+                    id="profileButton"
+                >
+                    <img
+                        id="headerAvatar"
+                        src="https://i.pravatar.cc/100"
+                        alt="Profile"
+                    >
+                    <span id="headerName">Profile</span>
+                </button>
+
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-layout">
+
+        <!-- LEFT SIDEBAR -->
+
+        <aside class="left-sidebar">
+
+            <div class="sidebar-profile">
+
+                <img
+                    id="sideAvatar"
+                    src="https://i.pravatar.cc/120"
+                    alt="Profile"
+                >
+
+                <div>
+                    <strong id="sideProfileName">
+                        Ravi
+                    </strong>
+
+                    <span id="sideProfileEmail">
+                        ravi@example.com
+                    </span>
+                </div>
+
+            </div>
+
+
+            <nav class="main-navigation">
+
+                <button
+                    class="nav-item active"
+                    id="feedMenu"
+                >
+                    <span>🏠</span>
+                    <span>Home</span>
+                </button>
+
+                <button
+                    class="nav-item"
+                    id="exploreMenu"
+                >
+                    <span>🔎</span>
+                    <span>Explore</span>
+                </button>
+
+                <button
+                    class="nav-item"
+                    id="reelsMenu"
+                >
+                    <span>🎬</span>
+                    <span>Reels</span>
+                </button>
+
+                <button
+                    class="nav-item"
+                    id="messagesMenu"
+                >
+                    <span>💬</span>
+                    <span>Messages</span>
+                    <span class="nav-badge">3</span>
+                </button>
+
+                <button
+                    class="nav-item"
+                    id="myProfileMenu"
+                >
+                    <span>👤</span>
+                    <span>Profile</span>
+                </button>
+
+                <button
+                    class="nav-item"
+                    id="friendsMenu"
+                >
+                    <span>👥</span>
+                    <span>Friends</span>
+                </button>
+
+                <button
+                    class="nav-item"
+                    id="notificationsMenu"
+                >
+                    <span>🔔</span>
+                    <span>Notifications</span>
+                </button>
+
+                <button
+                    class="nav-item"
+                    id="savedMenu"
+                >
+                    <span>🔖</span>
+                    <span>Saved</span>
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-stats">
+
+                <div>
+                    <strong id="sidePostCount">0</strong>
+                    <span>Posts</span>
+                </div>
+
+                <div>
+                    <strong id="sideFollowerCount">0</strong>
+                    <span>Followers</span>
+                </div>
+
+                <div>
+                    <strong id="sideFollowingCount">0</strong>
+                    <span>Following</span>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-footer">
+                <span>© 2026 RaviConnect</span>
+                <span>Privacy</span>
+                <span>Terms</span>
+            </div>
+
+        </aside>
+
+
+        <!-- CENTER -->
+
+        <section class="feed-section">
+
+            <!-- STORIES -->
+
+            <div class="stories-card">
+
+                <div class="stories-header">
+                    <h3>Stories</h3>
+
+                    <button id="viewAllStories">
+                        View all
+                    </button>
+                </div>
+
+                <div class="stories-container">
+
+                    <div class="story create-story">
+                        <div class="story-avatar">
+                            <span>+</span>
+                        </div>
+                        <small>Your story</small>
+                    </div>
+
+                    <div class="story">
+                        <div class="story-avatar gradient-one">
+                            <img
+                                src="https://i.pravatar.cc/100?img=12"
+                                alt=""
+                            >
+                        </div>
+                        <small>Rahul</small>
+                    </div>
+
+                    <div class="story">
+                        <div class="story-avatar gradient-two">
+                            <img
+                                src="https://i.pravatar.cc/100?img=32"
+                                alt=""
+                            >
+                        </div>
+                        <small>Priya</small>
+                    </div>
+
+                    <div class="story">
+                        <div class="story-avatar gradient-three">
+                            <img
+                                src="https://i.pravatar.cc/100?img=47"
+                                alt=""
+                            >
+                        </div>
+                        <small>Arjun</small>
+                    </div>
+
+                    <div class="story">
+                        <div class="story-avatar gradient-four">
+                            <img
+                                src="https://i.pravatar.cc/100?img=5"
+                                alt=""
+                            >
+                        </div>
+                        <small>Ananya</small>
+                    </div>
+
+                    <div class="story">
+                        <div class="story-avatar gradient-five">
+                            <img
+                                src="https://i.pravatar.cc/100?img=11"
+                                alt=""
+                            >
+                        </div>
+                        <small>Vikram</small>
+                    </div>
+
+                    <div class="story">
+                        <div class="story-avatar gradient-six">
+                            <img
+                                src="https://i.pravatar.cc/100?img=20"
+                                alt=""
+                            >
+                        </div>
+                        <small>Neha</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CREATE POST -->
+
+            <div class="create-post-card">
+
+                <div class="create-post-top">
+
+                    <img
+                        id="createPostAvatar"
+                        src="https://i.pravatar.cc/100"
+                        alt=""
+                    >
+
+                    <button id="openPostButton">
+                        What's on your mind?
+                    </button>
+
+                </div>
+
+                <div class="create-post-actions">
+
+                    <button id="photoPostButton">
+                        📷
+                        <span>Photo</span>
+                    </button>
+
+                    <button id="videoPostButton">
+                        🎬
+                        <span>Reel</span>
+                    </button>
+
+                    <button id="feelingPostButton">
+                        😊
+                        <span>Feeling</span>
+                    </button>
+
+                    <button id="questionPostButton">
+                        ❓
+                        <span>Ask</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEED -->
+
+            <div id="feed">
+
+                <div class="loading">
+                    Loading posts...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDEBAR -->
+
+        <aside class="right-sidebar">
+
+            <!-- PROFILE CARD -->
+
+            <div class="right-card current-profile-card">
+
+                <div class="right-profile-top">
+
+                    <img
+                        id="rightProfileAvatar"
+                        src="https://i.pravatar.cc/100"
+                        alt=""
+                    >
+
+                    <div>
+                        <strong id="rightProfileName">
+                            Ravi
+                        </strong>
+
+                        <span>Welcome back 👋</span>
+                    </div>
+
+                </div>
+
+                <button
+                    class="outline-btn"
+                    id="rightProfileButton"
+                >
+                    View Profile
+                </button>
+
+            </div>
+
+
+            <!-- SUGGESTIONS -->
+
+            <div class="right-card">
+
+                <div class="card-title-row">
+
+                    <h3>Suggested for you</h3>
+
+                    <button id="seePeopleButton">
+                        See all
+                    </button>
+
+                </div>
+
+                <div id="suggestedUsers">
+
+                    <div class="suggestion-loading">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRENDING -->
+
+            <div class="right-card trending-card">
+
+                <div class="card-title-row">
+                    <h3>Trending</h3>
+                    <span>🔥</span>
+                </div>
+
+                <div class="trend-item">
+                    <span>#RaviConnect</span>
+                    <small>12.4K posts</small>
+                </div>
+
+                <div class="trend-item">
+                    <span>#Technology</span>
+                    <small>8.9K posts</small>
+                </div>
+
+                <div class="trend-item">
+                    <span>#Travel</span>
+                    <small>7.2K posts</small>
+                </div>
+
+                <div class="trend-item">
+                    <span>#Photography</span>
+                    <small>6.4K posts</small>
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="right-footer">
+                About · Help · Privacy · Terms · Careers ·
+                Developers · Cookies
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <!-- ================= MOBILE NAV ================= -->
+
+    <nav class="mobile-bottom-nav">
+
+        <button id="mobileHome">
+            🏠
+            <span>Home</span>
+        </button>
+
+        <button id="mobileExplore">
+            🔎
+            <span>Explore</span>
+        </button>
+
+        <button id="mobileCreate">
+            <strong>＋</strong>
+            <span>Create</span>
+        </button>
+
+        <button id="mobileReels">
+            🎬
+            <span>Reels</span>
+        </button>
+
+        <button id="mobileProfile">
+            👤
+            <span>Profile</span>
+        </button>
+
+    </nav>
+
+
+    <!-- ================= POST MODAL ================= -->
+
+    <div id="postModal" class="modal hidden">
+
+        <div class="modal-overlay"></div>
+
+        <div class="modal-box post-modal-box">
+
+            <div class="modal-header">
+
+                <h2>Create Post</h2>
+
+                <button class="close-modal" id="closePostModal">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="post-author">
+
+                <img
+                    id="modalPostAvatar"
+                    src="https://i.pravatar.cc/100"
+                    alt=""
+                >
+
+                <strong id="postAuthorName">
+                    Ravi
+                </strong>
+
+            </div>
+
+            <textarea
+                id="postText"
+                placeholder="What's on your mind?"
+                rows="5"
+            ></textarea>
+
+
+            <div
+                id="imagePreview"
+                class="image-preview hidden"
+            ></div>
+
+
+            <div class="post-upload-options">
+
+                <label>
+                    📷 Add Photo
+                    <input
+                        type="file"
+                        id="postImage"
+                        accept="image/*"
+                        hidden
+                    >
+                </label>
+
+                <button type="button" id="addFeelingButton">
+                    😊 Feeling
+                </button>
+
+                <button type="button">
+                    📍 Location
+                </button>
+
+            </div>
+
+            <button
+                class="primary-btn publish-btn"
+                id="publishPostButton"
+            >
+                Publish
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= PROFILE MODAL ================= -->
+
+    <div id="profileModal" class="modal hidden">
+
+        <div class="modal-overlay"></div>
+
+        <div class="modal-box profile-modal-box">
+
+            <button
+                class="close-modal profile-close"
+                id="closeProfileModal"
+            >
+                ×
+            </button>
+
+            <div class="profile-cover"></div>
+
+            <div class="profile-main">
+
+                <img
+                    id="modalProfileAvatar"
+                    src="https://i.pravatar.cc/180"
+                    alt=""
+                >
+
+                <h2 id="modalProfileName">
+                    Ravi
+                </h2>
+
+                <p id="modalProfileEmail">
+                    ravi@example.com
+                </p>
+
+                <p id="modalProfileBio">
+                    Welcome to my RaviConnect profile.
+                </p>
+
+                <div class="profile-stat-row">
+
+                    <div>
+                        <strong id="modalPosts">0</strong>
+                        <span>Posts</span>
+                    </div>
+
+                    <div>
+                        <strong id="modalFollowers">0</strong>
+                        <span>Followers</span>
+                    </div>
+
+                    <div>
+                        <strong id="modalFollowing">0</strong>
+                        <span>Following</span>
+                    </div>
+
+                </div>
+
+                <div class="profile-buttons">
+
+                    <button class="primary-btn">
+                        Edit Profile
+                    </button>
+
+                    <button class="outline-btn">
+                        Share Profile
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= NOTIFICATIONS ================= -->
+
+    <div id="notificationModal" class="modal hidden">
+
+        <div class="modal-overlay"></div>
+
+        <div class="modal-box notification-modal-box">
+
+            <div class="modal-header">
+
+                <h2>Notifications</h2>
+
+                <button
+                    class="close-modal"
+                    id="closeNotificationModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <div id="notificationList">
+
+                <div class="empty-state">
+                    No new notifications.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= PEOPLE ================= -->
+
+    <div id="peopleModal" class="modal hidden">
+
+        <div class="modal-overlay"></div>
+
+        <div class="modal-box people-modal-box">
+
+            <div class="modal-header">
+
+                <h2>Discover People</h2>
+
+                <button
+                    class="close-modal"
+                    id="closePeopleModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <div id="peopleList"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= REELS SCREEN ================= -->
+
+    <div id="reelsScreen" class="fullscreen-screen hidden">
+
+        <div class="fullscreen-header">
+
+            <button id="closeReels">
+                ←
+            </button>
+
+            <h2>Reels</h2>
+
+            <button>
+                ⋯
+            </button>
+
+        </div>
+
+        <div class="reels-container">
+
+            <div class="reel-card">
+
+                <div class="reel-video-placeholder">
+                    <div>
+                        <span>▶</span>
+                        <p>RaviConnect Reel</p>
+                    </div>
+                </div>
+
+                <div class="reel-info">
+
+                    <div class="reel-user">
+                        <img
+                            src="https://i.pravatar.cc/100?img=12"
+                            alt=""
+                        >
+
+                        <strong>Rahul Kumar</strong>
+
+                        <button>Follow</button>
+                    </div>
+
+                    <p>
+                        Welcome to RaviConnect! 🌎
+                        Discover something new every day.
+                    </p>
+
+                    <span>🎵 Original audio · RaviConnect</span>
+
+                </div>
+
+                <div class="reel-actions">
+
+                    <button>❤️<small>12.4K</small></button>
+                    <button>💬<small>842</small></button>
+                    <button>↗<small>Share</small></button>
+                    <button>🔖<small>Save</small></button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= CHAT SCREEN ================= -->
+
+    <div id="chatScreen" class="fullscreen-screen hidden">
+
+        <div class="chat-header">
+
+            <button id="closeChat">
+                ←
+            </button>
+
+            <img
+                id="chatAvatar"
+                src="https://i.pravatar.cc/100?img=12"
+                alt=""
+            >
+
+            <div>
+                <strong id="chatName">
+                    Rahul Kumar
+                </strong>
+
+                <span>● Active now</span>
+            </div>
+
+            <div class="chat-header-actions">
+                <button>📞</button>
+                <button>📹</button>
+                <button>⋯</button>
+            </div>
+
+        </div>
+
+
+        <div class="chat-messages" id="chatMessages">
+
+            <div class="chat-date">
+                Today
+            </div>
+
+            <div class="message received">
+                <span>
+                    Hey! Welcome to RaviConnect 👋
+                </span>
+                <small>10:30 AM</small>
+            </div>
+
+            <div class="message sent">
+                <span>
+                    Thanks! This platform looks amazing 🔥
+                </span>
+                <small>10:31 AM</small>
+            </div>
+
+        </div>
+
+
+        <div class="chat-input-area">
+
+            <button>😊</button>
+
+            <button>📎</button>
+
+            <input
+                id="chatInput"
+                type="text"
+                placeholder="Message..."
+            >
+
+            <button id="sendChatButton">
+                ➤
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= TOAST ================= -->
+
+    <div id="toast" class="toast">
+        <span id="toastMessage">
+            Done
+        </span>
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
